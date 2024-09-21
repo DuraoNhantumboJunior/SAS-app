@@ -19,7 +19,7 @@
             <div>
                 <a href="/">
                     <img src="{{ asset('img/up.png') }}" class="w-20 h-20 fill-current text-gray-500" alt="Logotipo da UP-Maputo">
-                    <!-- <x-application-logo class="w-20 h-20 fill-current text-gray-500" /> -->
+                    
                 </a>
             </div>
 

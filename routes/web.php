@@ -21,6 +21,22 @@ Route::get('/listarUtilizadores', function () {
     return view('listarUtilizadores');
 })->middleware(['auth', 'verified'])->name('listarUtilizadores');
 
+Route::get('/listarAgendamento', function () {
+    return view('listarAgendamento');
+})->middleware(['auth', 'verified'])->name('listarAgendamento');
+
+Route::get('/listarSalas', function () {
+    return view('listarSalas');
+})->middleware(['auth', 'verified'])->name('listarSalas');
+
+Route::get('/registarSalas', function () {
+    return view('registarSalas');
+})->middleware(['auth', 'verified'])->name('registarSalas');
+
+Route::get('/agendamento', function () {
+    return view('agendamento');
+})->middleware(['auth', 'verified'])->name('agendamento');
+
 
 
 require __DIR__.'/auth.php';
