@@ -69,15 +69,19 @@
                                     {{ __('Listar Salas') }}
                                 </x-dropdown-link>
 
+                                @if(Auth::user()->Tipo == 'Administrador' )
+
                                 <x-dropdown-link :href="route('registarSalas')">
                                     {{ __('Registar Salas') }}
                                 </x-dropdown-link>
+                                @endif
                             </x-slot>
                         </x-dropdown>
                     </div>
                 </div>
 
                 <!-- Navigation Utilizadores -->
+                @if (Auth::user()->Tipo == 'Administrador')
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <div class="hidden sm:flex sm:items-center sm:ms-6">
                         <x-dropdown align="right" width="48">
@@ -105,6 +109,8 @@
                         </x-dropdown>
                     </div>
                 </div>
+
+                @endif
             </div>
 
             <!-- Settings Dropdown -->
@@ -129,7 +135,7 @@
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
+                                onclick="event.preventDefault();
                                                 this.closest('form').submit();">
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
