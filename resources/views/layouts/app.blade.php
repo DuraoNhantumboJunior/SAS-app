@@ -13,6 +13,8 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
@@ -29,6 +31,11 @@
 
             <!-- Page Content -->
             <main>
+                <div class="w-full flex justify-center ">
+                    <div class="fixed p-2 mt-44 flex justify-center items-center opacity-10">
+                        <img src="{{ asset('img/up.png') }}" alt="Faculdade de economia e gestao" />
+                    </div>
+                </div>
                 {{ $slot }}
             </main>
         </div>
