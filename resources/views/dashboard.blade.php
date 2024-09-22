@@ -61,13 +61,11 @@
                 </div>
             </div>
     </div>
-    <div class="p-2 mt-6 flex justify-center items-center opacity-25">
-        <img src="{{ asset('img/up.png') }}" alt="Faculdade de economia e gestao" />
-    </div>
+
 
     {{-- Tentativa de colocar um grafico porem nao esta funcionar --}}
-    <div class="mt-10">
-        <canvas id="myChart" width="400" height="200"></canvas>
+    <div class="my-10 flex justify-center">
+        <canvas class="w-full max-w-5xl max-h-44 " id="myChart" ></canvas>
     </div>
     <script>
         // Obtém o elemento de canvas pelo ID
@@ -77,10 +75,10 @@
         var myChart = new Chart(ctx, {
             type: 'bar',  // 
             data: {
-                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'], // nomes da parte de baixo
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'], // nomes da parte de baixo
                 datasets: [{
                     label: 'Agendamentos por Mês',
-                    data: [12, 19, 3, 5, 2, 3],  // Dados 
+                    data: [12, 19, 3, 5, 2, 3,12, 19, 3, 5, 2, 3],  // Dados 
                     backgroundColor: 'rgba(54, 162, 235, 0.2)',  //áreas preenchidas
                     borderColor: 'rgba(54, 162, 235, 1)',  //borda do gráfico
                     borderWidth: 2
@@ -97,7 +95,7 @@
         });
     </script>
     
-    {{-- <div class="pt-2">
+    <div class="pt-2">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="justify-center text-center pt-4 font-bold text-gray-700 text-xl">
@@ -210,5 +208,5 @@
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
 </x-app-layout>
