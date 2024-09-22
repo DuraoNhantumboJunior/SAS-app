@@ -1,19 +1,17 @@
 @if(Auth::user()->Tipo == 'Administrador')
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Registar Salas') }}
+        <h2 class="font-semibold text-xl text-gray-700 dark:text-gray-200 leading-tight">
+            | {{ __('Registar Salas') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100 border-l border-r border-x-blue-500">
-                <main class="w-full border-l border-r border-x-yellow-300" >
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                <main class="w-full " >
                 <div class="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10">
-                
-
                     <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
                         <h2 class="text-2xl font-bold mb-6 text-gray-800">Registar Salas</h2>
                         <form method="post">
@@ -47,7 +45,7 @@
                                 <textarea id="descricao" name="descricao" class="mt-1 block w-full px-3 py-2 dark:text-black border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" rows="3" required></textarea>
                             </div>
                             <div>
-                                <button type="submit" class="w-full px-4 py-2 bg-yellow-500 text-white rounded-md shadow-sm hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                                <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded-md shadow-sm hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
                                     Registar Sala
                                 </button>
                             </div>
