@@ -22,12 +22,14 @@
                                 </tr>
                             </thead>
                             <tbody class="bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-                                <tr class="border-t">
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">agendamento_id</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm">solicitante_nome</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm">data</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm">hora_inicio</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm">hora_fim</td>
+                               @foreach ($agendamentos as $agendamento)
+                               @if($agendamento->usuario_id == Auth::user()->id )
+                               <tr class="border-t">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">{{$agendamento->sala->nome }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">{{ Auth::user()->name}}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $agendamento->data }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $agendamento->horario_inicio}}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $agendamento->horario_termino }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm">
                                         <button class="text-emerald-500 hover:text-emerald-300 mr-4">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
@@ -46,6 +48,10 @@
                                         </button>
                                     </td>
                                 </tr>
+                                @else
+
+                                @endif
+                               @endforeach
                                 <tr>
                                     <td colspan="6" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">No results found</td>
                                 </tr>
