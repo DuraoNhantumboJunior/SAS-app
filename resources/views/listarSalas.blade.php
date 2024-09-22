@@ -15,29 +15,34 @@
                         <table class="min-w-full ">
                             <thead class="bg-gray-400 text-white uppercase">
                                 <tr class="border-b ">
-                                    <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">ID</th>
+                                    <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">Ord.</th>
                                     <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">Nome</th>
                                     <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">capacidade</th>
-                                    <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">Hora de inicio</th>
-                                    <th class="text-left py-3 px-4 uppercase font-semibold text-sm">hora de termino</th>
                                     <th class="text-left py-3 px-4 uppercase font-semibold text-sm">estado</th>
                                     <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Operacao</th>
                                 </tr>
                             </thead>
                             <tbody class="dark:text-white border-b /border-y-yellow-300">
-                                    <tr>
-                                        <td class="w-1/3 text-left py-3 px-4">sala_id</td>
-                                        <td class="w-1/3 text-left py-3 px-4">nome</td>
-                                        <td class="w-1/3 text-left py-3 px-4">capacidade</td>
-                                        <td class="w-1/3 text-left py-3 px-4">hora_inicio</td>
-                                        <td class="text-left py-3 px-4">hora_fim</td>
-                                        <td class="text-left py-3 px-4">estado</td>
+                                @foreach($salas as $sala)
+                                    <tr class="border-b border-y-gray-600">
+                                        <td class="w-1/3 text-left py-3 px-4">{{ $sala->id }}</td>
+                                        <td class="w-1/3 text-left py-3 px-4">{{ $sala->nome }}</td>
+                                        <td class="w-1/3 text-left py-3 px-4">{{ $sala->capacidade }}</td>
+                                        @if($sala->estado == 'Activa')
+                                        <td class="text-left py-3 px-4 text-green-400">{{ $sala->estado}}</td>
+                                        @else
+                                        <td class="text-left py-3 px-4 text-red-500">{{ $sala->estado}}</td>
+                                        @endif
                                         <td class="text-left py-3 px-4">
                                             <button class="text-indigo-600 hover:text-indigo-900 mr-4">Editar</button>
+                                            @if($sala->estado == 'Activa')
                                             <button class="text-red-600 hover:text-red-900">Desativar</button>
+                                            @else
+                                            <button class="text-green-600 hover:text-green-900">Activar</button>
+                                            @endif
                                         </td>
                                     </tr>
-                                 
+                                 @endforeach
                         </tbody>
                     </table>
                 </div>
