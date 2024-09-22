@@ -30,6 +30,7 @@
                                         <td class="text-left py-3 px-4">{{ $user->Tipo}}</td>
                                         <td class="text-left py-3 px-4">
                                             <button class="text-indigo-600 hover:text-indigo-900 mr-4"><a href="{{ route('profile.update') }}">Editar</a></button>
+                                            
                                             <button class="text-red-600 hover:text-red-900">Desativar</button></td>
                                     </tr>
                         @endforeach

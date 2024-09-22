@@ -25,7 +25,7 @@
                                @foreach ($agendamentos as $agendamento)
                                @if($agendamento->usuario_id == Auth::user()->id )
                                <tr class="border-t">
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">{{ $agendamento->sala->nome }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">{{$agendamento->sala->nome }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm">{{ Auth::user()->name}}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $agendamento->data }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $agendamento->horario_inicio}}</td>
