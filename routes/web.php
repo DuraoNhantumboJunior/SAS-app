@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgendamentosController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
@@ -21,9 +22,11 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/listarUtilizadores', [UsersController::class, 'allUsers'])->middleware(['auth', 'verified'])->name('listarUtilizadores');
 
-Route::get('/listarAgendamento', function () {
-    return view('listarAgendamento');
-})->middleware(['auth', 'verified'])->name('listarAgendamento');
+// Route::post('agendamento', [AgendamentosController::class,'store'])->middleware(['auth', 'verified'])->name('agendamento');
+
+// Route::get('/listarAgendamento', function () {
+//     return view('listarAgendamento');
+// })->middleware(['auth', 'verified'])->name('listarAgendamento');
 
 Route::get('/listarSalas', function () {
     return view('listarSalas');
@@ -33,10 +36,15 @@ Route::get('/registarSalas', function () {
     return view('registarSalas');
 })->middleware(['auth', 'verified'])->name('registarSalas');
 
-Route::get('/agendamento', function () {
-    return view('agendamento');
-})->middleware(['auth', 'verified'])->name('agendamento');
+Route::get('/agendamento', [AgendamentosController::class,'showAgendamento'])->middleware(['auth', 'verified'])->name('agendamento');
 
+Route::middleware(['auth','verified'])->group(function(){
+    Route::get('/agendamento',[AgendamentosController::class,'create'])
+                            ->name('agendamento');
+    Route::post('/agendamento',[AgendamentosController::class,'store']);
 
+    Route::get('/listarAgendamento',[AgendamentosController::class, 'index'])
+                            ->name('listarAgendamento');
+});
 
 require __DIR__ . '/auth.php';
