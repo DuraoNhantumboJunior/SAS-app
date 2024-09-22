@@ -20,7 +20,7 @@
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-navy-100 dark:bg-gray-800">
+                <header class="bg-neutral-100 dark:bg-gray-800">
                     <div class="max-w-7xl mx-auto pt-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
