@@ -1,8 +1,4 @@
-<body class="h-screen w-screen p-8">
 
-    <!-- ===== Main Content Start ===== -->
-    
-</body>
 
 <x-guest-layout>
     <!-- Session Status -->

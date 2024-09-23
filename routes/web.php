@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AgendamentosController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SalasController;
 use App\Http\Controllers\UsersController;
@@ -10,9 +12,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -26,6 +28,9 @@ Route::middleware('auth')->group(function () {
 Route::get('/listarUtilizadores', [UsersController::class, 'allUsers'])
     ->middleware(['auth', 'verified'])
     ->name('listarUtilizadores');
+    // Mudar o estado da sala 
+    Route::patch('/user/{id}/estado', [UsersController::class, 'alterarEstado'])
+        ->name('user.estado');
 
 
 Route::get('/listarSalas', function () {
@@ -84,5 +89,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/agendamentos/{id}', [AgendamentosController::class, 'update'])
         ->name('agendamentos.update');
 });
+
+//Rotas de Hoarario 
+Route::middleware(['auth', 'verified'])->group(function () {
+// Mostrar horarios
+Route::get('/horario', [HorarioController::class, 'index'])
+->name('horario');
+    
+});
+
+//Rotas de DashBoard
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Mostrar dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+        
+    });
+
 
 require __DIR__ . '/auth.php';
