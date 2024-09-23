@@ -7,10 +7,14 @@ use Illuminate\Http\Request;
 
 class HorarioController extends Controller
 {
-    public function index()
+    public function indexP()
     {
         $horarios = Horario::with('disciplina', 'sala')->get();
         return response()->json($horarios);
+    }
+
+    public function index(){
+        view('horario');
     }
 
     public function store(Request $request)

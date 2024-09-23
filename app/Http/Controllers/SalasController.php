@@ -14,6 +14,7 @@ class SalasController extends Controller
     public function index()
     {
         $salas = Salas::all();
+        
         return view('listarSalas', compact('salas'));
     }
 

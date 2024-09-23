@@ -48,7 +48,16 @@ class LoginRequest extends FormRequest
                 'email' => trans('auth.failed'),
             ]);
         }
+        // Verifica o estado do usuário
+    $user = Auth::user();
+    
+    if ($user->estado !== 'Activo') {
+        Auth::logout(); // Desloga o usuário, caso ele seja autenticado, mas não esteja ativo.
 
+        throw ValidationException::withMessages([
+            'email' => 'Sua conta está desativada. Entre em contato com o administrador.',
+        ]);
+    }
         RateLimiter::clear($this->throttleKey());
     }
 
