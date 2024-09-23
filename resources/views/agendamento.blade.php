@@ -8,6 +8,29 @@
     <div class="pt-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                {{-- popup --}}
+                <div id="popup" class="hidden fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+                    <div class="relative bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:px-10">
+                        <div class="mx-auto max-w-md">
+                            <div class="divide-y divide-gray-300/50">
+                                <div class="space-y-6 py-8 text-base leading-7 text-gray-600 text-center">
+                                    <p class="text-green-600 font-semibold text-lg">Agendamento Marcado com Sucesso!</p>
+                                    <svg class="h-12 w-12 mx-auto fill-green-100 stroke-green-500 stroke-2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="11" />
+                                        <path d="m8 13 2.165 2.165a1 1 0 0 0 1.521-.126L16 9" fill="none" />
+                                    </svg>
+                                    <p class="text-gray-500">Seu agendamento foi registrado com sucesso.</p>
+                                </div>
+                                <div class="pt-8 text-center">
+                                    <button id="closeButton" class="inline-block w-full px-4 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Fechar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{-- /popup --}}
                 <div class="p- text-blue-900 dark:text-white">
                     <!-- Main -->
                     <main class="flex-1 p-4 md:p-6 2xl:p-10">
@@ -72,7 +95,7 @@
                                 </div>
                                 @endif
                                 <div>
-                                    <button type="submit" class="w-full px-4 py-2 bg-blue-600 dark:bg-yellow-500 text-white rounded-md shadow-sm hover:bg-blue-700 dark:hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-yellow-600">
+                                    <button type="submit" id="btn" class="w-full px-4 py-2 bg-blue-600 dark:bg-yellow-500 text-white rounded-md shadow-sm hover:bg-blue-700 dark:hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-yellow-600">
                                         Marcar
                                     </button>
                                     <div id="mensagemErro" class="text-red-500"></div>
@@ -95,25 +118,35 @@
     @endif
 
     <script>
+        const submit_btn = document.getElementById('btn');
+        const popup = document.getElementById('popup');
+        const closeButton = document.getElementById('closeButton');
 
-function atualizarTipoSala() {
-    const salaSelect = document.getElementById('sala');
-    const salaLugares = document.getElementById('lugares');
-    const salaId = document.getElementById('sala_id');
-    const tipoInput = document.getElementById('tipo');
+        submit_btn.addEventListener('click', () => {
+           popup.classList.remove('hidden');
+        });
 
-    const selectedOption = salaSelect.options[salaSelect.selectedIndex];
-    
-    if (selectedOption.value) {
-        tipoInput.value = selectedOption.getAttribute('data-tipo');
-        salaLugares.value = selectedOption.getAttribute('data-capacidade');
-        salaId.value= selectedOption.getAttribute('data-salaID');
-    } else {
-        tipoInput.value = '';
-        salaLugares.value= '';
-        salaId.value='';
+        closeButton.addEventListener('click', (event) => {
+            popup.classList.add('hidden');
+        });
+    function atualizarTipoSala() {
+        const salaSelect = document.getElementById('sala');
+        const salaLugares = document.getElementById('lugares');
+        const salaId = document.getElementById('sala_id');
+        const tipoInput = document.getElementById('tipo');
+
+        const selectedOption = salaSelect.options[salaSelect.selectedIndex];
+        
+        if (selectedOption.value) {
+            tipoInput.value = selectedOption.getAttribute('data-tipo');
+            salaLugares.value = selectedOption.getAttribute('data-capacidade');
+            salaId.value= selectedOption.getAttribute('data-salaID');
+        } else {
+            tipoInput.value = '';
+            salaLugares.value= '';
+            salaId.value='';
+        }
     }
-}
 
         document.getElementById('agendamentoForm').addEventListener('submit', function(event) {
             const data = document.getElementById('data').value;
