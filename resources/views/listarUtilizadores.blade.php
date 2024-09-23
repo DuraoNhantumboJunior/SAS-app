@@ -19,7 +19,8 @@
                                     <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">Nome</th>
                                     <th class="w-1/3 text-left py-3 px-4 uppercase font-semibold text-sm">Email</th>
                                     <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Tipo</th>
-                                    <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Operacao</th>
+                                    <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Estado</th>
+                                    <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Operação</th>
                                 </tr>
                             </thead>
                             <tbody class="text-gray-700">
@@ -28,10 +29,21 @@
                                         <td class="w-1/3 text-left py-3 px-4">{{ $user->name  }}</td>
                                         <td class="w-1/3 text-left py-3 px-4">{{ $user->email}}</td>
                                         <td class="text-left py-3 px-4">{{ $user->Tipo}}</td>
+                                        <td class="text-left py-3 px-4">{{ $user->estado}}</td>
                                         <td class="text-left py-3 px-4">
                                             <button class="text-indigo-600 hover:text-indigo-900 mr-4"><a href="{{ route('profile.update') }}">Editar</a></button>
-                                            
-                                            <button class="text-red-600 hover:text-red-900">Desativar</button></td>
+                                            @if(Auth::user()->id != $user->id)
+                                            <form action="{{ route('user.estado', $user->id) }}" method="POST" style="display: inline;">
+                                                @csrf
+                                                @method('PATCH')
+                                                @if($user->estado == 'Activo')
+                                                <button class="text-red-600 hover:text-red-900">Desativar</button>
+                                                @else
+                                                <button class="text-green-600 hover:text-green-900">Activar</button>
+                                                @endif
+                                            </form>                                                               
+                                        </td>
+                                            @endif
                                     </tr>
                         @endforeach
                             </tbody>

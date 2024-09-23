@@ -31,6 +31,67 @@
                     </div>
                 </div>
                 {{-- /popup --}}
+
+                {{-- Popup de Conflito --}}
+                <div id="conflictPopup" class="hidden fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+                    <div class="relative bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:px-10">
+                        <div class="mx-auto max-w-md">
+                            <div class="divide-y divide-gray-300/50">
+                                <div class="space-y-6 py-8 text-base leading-7 text-gray-600 text-center">
+                                    <p class="text-red-600 font-semibold text-lg">Conflito de Agendamento!</p>
+                                    <p class="text-gray-500">Por favor, altere a hora ou o dia do agendamento.</p>
+                                </div>
+                                <div class="pt-8 text-center">
+                                    <button id="conflictCloseButton" class="inline-block w-full px-4 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Fechar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{-- /Popup de Conflito --}}
+
+                {{-- Popup de Passado --}}
+                <div id="pastPopup" class="hidden fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+                    <div class="relative bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:px-10">
+                        <div class="mx-auto max-w-md">
+                            <div class="divide-y divide-gray-300/50">
+                                <div class="space-y-6 py-8 text-base leading-7 text-gray-600 text-center">
+                                    <p class="text-red-600 font-semibold text-lg">Não é permitido agendar para dias anteriores a hoje Agendamento!</p>
+                                    <p class="text-gray-500">Por favor, altere a hora ou o dia do agendamento.</p>
+                                </div>
+                                <div class="pt-8 text-center">
+                                    <button id="conflictCloseButton" class="inline-block w-full px-4 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Fechar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{-- /Popup de Passado --}}
+
+                {{-- Popup de Ano Corrente --}}
+                <div id="thisYearPopup" class="hidden fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+                    <div class="relative bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:px-10">
+                        <div class="mx-auto max-w-md">
+                            <div class="divide-y divide-gray-300/50">
+                                <div class="space-y-6 py-8 text-base leading-7 text-gray-600 text-center">
+                                    <p class="text-red-600 font-semibold text-lg">Não se pode Criar Agenda para Proximo Ano</p>
+                                    <p class="text-gray-500">Por favor, altere a hora ou o dia do agendamento.</p>
+                                </div>
+                                <div class="pt-8 text-center">
+                                    <button id="conflictCloseButton" class="inline-block w-full px-4 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Fechar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{-- /Popup de Ano Corrente --}}
+
                 <div class="p- text-blue-900 dark:text-white">
                     <!-- Main -->
                     <main class="flex-1 p-4 md:p-6 2xl:p-10">
@@ -49,7 +110,7 @@
                                         @endif
                                         @endforeach
                                     </select>
-                                    
+
                                 </div>
 
                                 <div class="flex hidden">
@@ -58,8 +119,8 @@
                                 </div>
 
                                 <div class="mb-4">
-                                <label for="lugares" class="block text-gray-700 dark:text-white">Lugares</label>
-                                <input type="text" id="lugares" name="lugares" class="dark:text-gray-300 focus:border-blue-100 focus:ring-indigo-100 rounded-md mt-1 block w-full px-3 py-2 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm" readonly>
+                                    <label for="lugares" class="block text-gray-700 dark:text-white">Lugares</label>
+                                    <input type="text" id="lugares" name="lugares" class="dark:text-gray-300 focus:border-blue-100 focus:ring-indigo-100 rounded-md mt-1 block w-full px-3 py-2 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm" readonly>
                                 </div>
 
                                 <div class="mb-4">
@@ -116,52 +177,97 @@
         </ul>
     </div>
     @endif
-
     <script>
-        const submit_btn = document.getElementById('btn');
-        const popup = document.getElementById('popup');
-        const closeButton = document.getElementById('closeButton');
+    const submit_btn = document.getElementById('btn');
+    const popup = document.getElementById('popup');
+    const closeButton = document.getElementById('closeButton');
+    const conflictPopup = document.getElementById('conflictPopup');
+    const pastPopup = document.getElementById('pastPopup');
+    const thisYearPopup = document.getElementById('thisYearPopup');
+    const conflictCloseButton = document.getElementById('conflictCloseButton');
+    const mensagemErro = document.getElementById('mensagemErro');
 
-        submit_btn.addEventListener('click', () => {
-           popup.classList.remove('hidden');
-        });
+    document.getElementById('agendamentoForm').addEventListener('submit', (event) => {
+        const data = document.getElementById('data').value;
+        const horario_inicio = document.getElementById('horario_inicio').value;
+        const horario_termino = document.getElementById('horario_termino').value;
 
-        closeButton.addEventListener('click', (event) => {
-            popup.classList.add('hidden');
-        });
-    function atualizarTipoSala() {
-        const salaSelect = document.getElementById('sala');
-        const salaLugares = document.getElementById('lugares');
-        const salaId = document.getElementById('sala_id');
-        const tipoInput = document.getElementById('tipo');
+        // Limpar mensagem de erro
+        mensagemErro.innerText = '';
 
-        const selectedOption = salaSelect.options[salaSelect.selectedIndex];
-        
-        if (selectedOption.value) {
-            tipoInput.value = selectedOption.getAttribute('data-tipo');
-            salaLugares.value = selectedOption.getAttribute('data-capacidade');
-            salaId.value= selectedOption.getAttribute('data-salaID');
-        } else {
-            tipoInput.value = '';
-            salaLugares.value= '';
-            salaId.value='';
+        // Obter a data atual
+        const hoje = new Date();
+        const dataSelecionada = new Date(data);
+
+        // Validar se a data está no passado
+        if (dataSelecionada < hoje.setHours(0, 0, 0, 0)) {
+            pastPopup.classList.remove('hidden'); // Mostrar pop-up de data no passado
+            event.preventDefault(); // Evitar o envio do formulário
+            return;
         }
+
+        // Validar se a data está dentro do ano corrente
+        const anoCorrente = new Date().getFullYear();
+        if (dataSelecionada.getFullYear() !== anoCorrente) {
+            thisYearPopup.classList.remove('hidden'); // Mostrar pop-up de ano corrente
+            event.preventDefault(); // Evitar o envio do formulário
+            return;
+        }
+
+        // Validação de conflito de horário
+        if (new Date(`${data}T${horario_termino}`) <= new Date(`${data}T${horario_inicio}`)) {
+            mensagemErro.innerText = 'O horário de término deve ser maior que o horário de início.';
+            event.preventDefault(); // Evitar o envio do formulário
+            return;
+        }
+    });
+
+    function atualizarTipoSala() {
+        const selectSala = document.getElementById('sala');
+        const selectedOption = selectSala.options[selectSala.selectedIndex];
+        const tipoSala = selectedOption.getAttribute('data-tipo');
+        const capacidadeSala = selectedOption.getAttribute('data-capacidade');
+        const salaId = selectedOption.getAttribute('data-salaId');
+
+        document.getElementById('tipo').value = tipoSala;
+        document.getElementById('lugares').value = capacidadeSala;
+        document.getElementById('sala_id').value = salaId;
     }
 
-        document.getElementById('agendamentoForm').addEventListener('submit', function(event) {
-            const data = document.getElementById('data').value;
-            const horario_inicio = document.getElementById('horario_inicio').value;
-            const horario_termino = document.getElementById('horario_termino').value;
+    submit_btn.addEventListener('click', (event) => {
+        event.preventDefault(); // Evitar o comportamento padrão do botão
 
-            // Limpar mensagem de erro
-            document.getElementById('mensagemErro').innerText = '';
+        const form = document.getElementById('agendamentoForm');
+        const formData = new FormData(form);
 
-            // Validação básica para garantir que os horários sejam preenchidos corretamente
-            if (new Date(`${data}T${horario_termino}`) <= new Date(`${data}T${horario_inicio}`)) {
-                document.getElementById('mensagemErro').innerText = 'O horário de término deve ser maior que o horário de início.';
-                event.preventDefault(); // Evitar o envio do formulário
-                return;
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+        })
+        .then(response => response.json().then(data => {
+            if (response.ok) {
+                popup.classList.remove('hidden'); // Mostrar pop-up de sucesso
+            } else if (data.message === 'Conflito de agendamento!') {
+                conflictPopup.classList.remove('hidden'); // Mostrar pop-up de conflito
+            } else {
+                mensagemErro.innerText = data.message || 'Erro ao marcar agendamento.';
             }
+        }))
+        .catch(error => {
+            console.error('Erro ao fazer a requisição:', error);
         });
-    </script>
+    });
+
+    closeButton.addEventListener('click', () => {
+        window.location.href = 'listarAgendamentos'; // Redirecionar para outra página
+    });
+
+    conflictCloseButton.addEventListener('click', () => {
+        conflictPopup.classList.add('hidden'); // Fechar pop-up de conflito
+    });
+</script>
+
 </x-app-layout>
