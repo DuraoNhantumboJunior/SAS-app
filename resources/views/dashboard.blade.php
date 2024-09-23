@@ -65,7 +65,7 @@
 
     {{-- Tentativa de colocar um grafico porem nao esta funcionar --}}
     <div class="my-10 flex justify-center">
-        <canvas class="w-full max-w-5xl max-h-44 " id="myChart" ></canvas>
+        <canvas class="w-full max-w-5xl max-h-72 " id="myChart" ></canvas>
     </div>
     <script>
         // Obtém o elemento de canvas pelo ID

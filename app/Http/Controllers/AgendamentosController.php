@@ -31,8 +31,21 @@ class AgendamentosController extends Controller
      */
     public function index()
     {
-        $agendamentos = Agendamentos::with('sala', 'usuario')->get(); 
+        $agendamentos = Agendamentos::with('sala', 'usuario')->get();
         return view('listarAgendamento', compact('agendamentos'));
+        $user = Auth::user();
+
+        if ($user->Tipo == 'Administrador') {
+            // Para administradores, obter todos os agendamentos com as relações de sala e usuário
+            $agendamentos = Agendamentos::with('sala', 'usuario')->get();
+        } else {
+            // Para usuários normais, obter apenas os agendamentos que eles fizeram, com as relações
+            $agendamentos = Agendamentos::with('sala', 'usuario')
+                ->where('usuario_id', $user->id)
+                ->get();
+        }
+
+        return view('listarAgendamentos', compact('agendamentos'));
     }
 
     /**
@@ -85,6 +98,19 @@ class AgendamentosController extends Controller
         $agendamentos = Agendamentos::findOrFail($id);
         return response($agendamentos, 200);
     }
+
+    /**
+     * Mostrar um agendamento especifico para editar
+     */
+
+     public function edit($id)
+{
+    $agendamento = Agendamentos::findOrFail($id);
+    $salas = Salas::all(); // Se você tiver um modelo de sala
+
+    return view('editarAgendamento', compact('agendamento', 'salas'));
+}
+
 
     /**
      * Update the specified resource in storage.

@@ -21,7 +21,9 @@
                                     <select id="sala" name="sala" class="dark:text-gray-300 focus:border-blue-100 focus:ring-indigo-100 rounded-md mt-1 block w-full px-3 py-2 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm" onchange="atualizarTipoSala()">
                                         <option value="">Selecione</option>
                                         @foreach($salas as $sala)
+                                        @if($sala->estado == 'Activa')
                                         <option value="{{ $sala->id }}" data-tipo="{{ $sala->tipo }}" data-capacidade="{{ $sala->capacidade }}" data-salaId="{{ $sala->id}}">{{ $sala->nome }}</option>
+                                        @endif
                                         @endforeach
                                     </select>
                                     
